@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#123d2b">
+<title>PRAKRYA | Turn Rural Waste Into Wealth</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="navbar">
+  <a class="brand" href="#home"><span class="brand-mark">♻</span> PRAKRYA</a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li><li><a href="#categories">Waste Categories</a></li>
+    <li><a href="#process">How It Works</a></li><li><a href="#calculator">Value Calculator</a></li>
+    <li><a href="#marketplace">Marketplace</a></li><li><a href="#seller">Sell Waste</a></li>
+    <li><a href="#mediator">Mediator</a></li>
+  </ul>
+  <div class="nav-actions"><button class="btn btn-light" onclick="openLogin()">Login</button></div>
+</nav>
+
+<main>
+<section class="hero" id="home">
+ <div class="container hero-grid">
+  <div>
+   <div class="eyebrow">🌱 A cleaner village. A smarter future.</div>
+   <h1>Turn Rural Waste Into <span>Valuable Resources.</span></h1>
+   <p class="hero-copy">A community-focused platform that helps collect, identify and add value to rural waste—creating useful products, new income opportunities and a healthier environment.</p>
+   <div class="hero-buttons">
+    <a class="btn btn-primary" href="#categories">Explore waste <span>→</span></a>
+    <a class="btn btn-light" href="#calculator">Calculate waste value</a>
+   </div>
+  </div>
+  <div class="hero-visual">
+   <div class="visual-card"><div class="visual-image" role="img" aria-label="Green rural agricultural landscape"></div>
+    <div class="visual-caption"><div><strong>Waste today. Resources tomorrow.</strong><small>Building a circular rural economy</small></div><span class="visual-badge">♻ Waste to Wealth</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<div class="stats"><div class="container stats-grid">
+ <div class="stat"><strong>4+</strong><span>Waste categories supported</span></div>
+ <div class="stat"><strong>5 steps</strong><span>From collection to value addition</span></div>
+ <div class="stat"><strong>One goal</strong><span>Cleaner and stronger rural communities</span></div>
+</div></div>
+
+<section id="categories"><div class="container">
+ <div class="section-head"><div class="kicker">Know your materials</div><h2>Explore Waste Categories</h2><p>Different materials need different recovery methods. Identify the waste and discover how it can become a useful resource.</p></div>
+ <div class="category-grid">
+  <article class="category-card"><div class="icon-box">🥬</div><h3>Organic Waste</h3><p>Food scraps, vegetable peels and animal dung can be processed into compost and biogas.</p><span class="tag">Compost · Biogas</span></article>
+  <article class="category-card"><div class="icon-box">♻️</div><h3>Plastic Waste</h3><p>Clean, sorted recyclable plastics can be sent for reprocessing into reusable products.</p><span class="tag">Sorting · Recycling</span></article>
+  <article class="category-card"><div class="icon-box">🌾</div><h3>Agricultural Waste</h3><p>Crop residues, husks and coconut shells can be used for compost, mulch and bio-briquettes.</p><span class="tag">Briquettes · Mulch</span></article>
+  <article class="category-card"><div class="icon-box">🧵</div><h3>Textile Waste</h3><p>Usable fabric scraps and old clothes can be reused, repaired or converted into products.</p><span class="tag">Reuse · Upcycling</span></article>
+ </div>
+</div></section>
+
+<section class="process-section" id="process"><div class="container">
+ <div class="section-head"><div class="kicker">Our approach</div><h2>How PRAKRYA Works</h2><p>A simple, practical process that connects rural waste sources with recovery opportunities.</p></div>
+ <div class="steps">
+  <article class="step"><div class="step-num">01</div><h3>Collect Waste</h3><p>Gather waste from households, farms and local collection points.</p></article>
+  <article class="step"><div class="step-num">02</div><h3>Identify & Segregate</h3><p>Separate materials by type and condition for safer handling.</p></article>
+  <article class="step"><div class="step-num">03</div><h3>Add Value</h3><p>Choose suitable composting, recycling or conversion methods.</p></article>
+  <article class="step"><div class="step-num">04</div><h3>Reuse & Exchange</h3><p>Make recovered materials available to users, farmers and buyers.</p></article>
+ </div>
+</div></section>
+
+<section><div class="container split">
+ <div class="split-panel"><img src="https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&w=1000&q=85" alt="Hands holding rich compost and young plant" loading="lazy"></div>
+ <div class="split-copy"><div class="kicker">From waste to worth</div><h2>Make every material count.</h2><p>Waste is not always the end of a product's life. With correct segregation and suitable processing, many discarded materials can return to the local economy as useful resources.</p>
+  <ul class="check-list"><li><span class="check">✓</span> Reduce open dumping and burning</li><li><span class="check">✓</span> Support farmers with organic soil inputs</li><li><span class="check">✓</span> Encourage local reuse and recycling</li><li><span class="check">✓</span> Create rural livelihood opportunities</li></ul>
+ </div>
+</div></section>
+
+<section class="calculator-section" id="calculator"><div class="container">
+ <div class="section-head"><div class="kicker">Estimate your material</div><h2>Waste Value Calculator</h2><p>Enter a waste category and quantity to see an illustrative value estimate.</p></div>
+ <div class="calculator-layout">
+  <div class="calc-intro"><div><h3>Know the potential value of your waste.</h3><p>Use this simple estimator to understand how quantity and material type affect an indicative value.</p></div><div class="calc-icon">♻️</div></div>
+  <form class="calc-form" id="calculatorForm">
+   <div class="form-grid">
+    <div class="field"><label for="wasteType">Waste type</label><select id="wasteType" required><option value="">Select waste</option><option value="plastic">Plastic</option><option value="paper">Paper</option><option value="metal">Metal</option><option value="organic">Organic</option></select></div>
+    <div class="field"><label for="quantity">Quantity (kg)</label><input type="number" id="quantity" min="0.1" step="0.1" placeholder="e.g. 25" required></div>
+   </div>
+   <button class="btn btn-primary" type="submit">Calculate estimated value →</button>
+   <div class="result" id="result" aria-live="polite"></div>
+   <p class="form-note">Illustrative demo rates only. Actual prices depend on quality, location, demand and local buyers.</p>
+  </form>
+ </div>
+</div></section>
+
+<section class="market-section" id="marketplace"><div class="container">
+ <div class="market-top"><div class="section-head"><div class="kicker">Connect & exchange</div><h2>Waste Marketplace</h2><p>Explore sample materials and approved seller listings.</p></div><a class="btn btn-primary" href="#seller">＋ Add a listing</a></div>
+ <div class="market-grid" id="marketGrid">
+  <article class="market-card"><div class="market-emoji">🌾</div><div class="market-body"><h3>Agricultural residues</h3><div class="market-meta"><span>Crop residue</span><span class="status">Example listing</span></div><p class="price">Contact for price</p></div></article>
+  <article class="market-card"><div class="market-emoji">🥬</div><div class="market-body"><h3>Organic waste</h3><div class="market-meta"><span>Compost feedstock</span><span class="status">Example listing</span></div><p class="price">Contact for price</p></div></article>
+  <article class="market-card"><div class="market-emoji">♻️</div><div class="market-body"><h3>Sorted plastic</h3><div class="market-meta"><span>Recyclable material</span><span class="status">Example listing</span></div><p class="price">Contact for price</p></div></article>
+ </div>
+</div></section>
+
+<section class="seller-section" id="seller"><div class="container">
+ <div class="section-head"><div class="kicker">List your material</div><h2>Sell Your Waste</h2><p>Submit material details for review. In this demo, submitted listings appear in the mediator dashboard.</p></div>
+ <div class="seller-wrap"><form id="sellerForm">
+  <div class="form-grid">
+   <div class="field"><label for="sellerName">Seller name</label><input id="sellerName" type="text" placeholder="Enter your name" required maxlength="60"></div>
+   <div class="field"><label for="sellerWaste">Waste type</label><select id="sellerWaste" required><option value="">Select waste type</option><option>Plastic</option><option>Paper</option><option>Organic Waste</option><option>Agricultural Waste</option><option>Metal</option><option>Textile</option><option>Other</option></select></div>
+   <div class="field"><label for="sellerQuantity">Quantity (kg)</label><input id="sellerQuantity" type="number" min="0.1" step="0.1" placeholder="e.g. 50" required></div>
+   <div class="field"><label for="sellerVillage">Village / location</label><input id="sellerVillage" type="text" placeholder="Enter village name" required maxlength="80"></div>
+   <div class="field"><label for="sellerPrice">Expected price (₹)</label><input id="sellerPrice" type="number" min="0" step="1" placeholder="Optional expected price"></div>
+   <div class="field"><label for="sellerPhoto">Waste photo (optional)</label><input id="sellerPhoto" type="file" accept="image/*"></div>
+   <div class="field full"><label for="sellerDescription">Material description</label><textarea id="sellerDescription" placeholder="Describe the material, condition and collection details..." required maxlength="500"></textarea></div>
+  </div>
+  <button class="btn btn-primary" type="submit">Submit for mediator review →</button>
+  <p class="form-note">Demo only: this form stores listings in your browser. It does not send data to a real server.</p>
+  <div class="result" id="sellerMessage" aria-live="polite"></div>
+ </form></div>
+</div></section>
+
+<section class="mediator-section" id="mediator"><div class="container">
+ <div class="section-head"><div class="kicker">Review & coordinate</div><h2>Mediator Dashboard</h2><p>Review submitted listings, approve suitable materials and mark buyer matching progress.</p></div>
+ <div class="dashboard-head"><h3>Submitted waste listings</h3><span class="count-pill" id="listingCount">0 listings</span></div>
+ <div class="listing-list" id="mediatorListings"><div class="empty-state">No seller submissions yet. Add a listing using the form above.</div></div>
+</div></section>
+</main>
+
+<footer><div class="container">
+ <div class="footer-main"><div class="footer-brand"><a class="brand" href="#home"><span class="brand-mark">♻</span> PRAKRYA</a><p>Turning rural waste into valuable resources through community participation, responsible segregation and practical value-addition ideas.</p></div>
+ <div class="footer-links"><a href="#categories">Waste categories</a><a href="#process">How it works</a><a href="#calculator">Calculator</a><a href="#marketplace">Marketplace</a><a href="#seller">Sell waste</a></div></div>
+ <div class="copyright">© 2026 PRAKRYA · College project demonstration · Building a circular rural economy</div>
+</div></footer>
+
+<div class="modal-backdrop" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+ <div class="modal"><button class="close" onclick="closeLogin()" aria-label="Close">✕</button><h3 id="loginTitle">Welcome to PRAKRYA</h3><p>This is a front-end project demo. Login and account verification can be connected to a backend later.</p><div class="field"><label for="demoRole">Choose demo role</label><select id="demoRole"><option>Seller</option><option>Buyer</option><option>Mediator</option></select></div><button class="btn btn-primary" style="width:100%" onclick="demoLogin()">Continue as demo user</button></div>
+</div>
+
+<script>
+const rates = {plastic:10,paper:5,metal:20,organic:3};
+const wasteNames = {plastic:"Plastic waste",paper:"Paper waste",metal:"Metal waste",organic:"Organic waste"};
+const listings = [];
+
+document.getElementById("menuToggle").addEventListener("click",()=>{
+  document.getElementById("navLinks").classList.toggle("open");
+});
+document.querySelectorAll(".nav-links a").forEach(link=>link.addEventListener("click",()=>{
+  document.getElementById("navLinks").classList.remove("open");
+}));
+
+document.getElementById("calculatorForm").addEventListener("submit",event=>{
+  event.preventDefault();
+  const type=document.getElementById("wasteType").value;
+  const quantity=Number(document.getElementById("quantity").value);
+  const result=document.getElementById("result");
+  if(!type || !Number.isFinite(quantity) || quantity<=0){
+    result.style.display="block";
+    result.textContent="Please select a waste type and enter a quantity greater than zero.";
+    return;
+  }
+  const total=quantity*rates[type];
+  result.style.display="block";
+  result.innerHTML=`Estimated value for ${wasteNames[type]} (${quantity.toLocaleString()} kg)<strong>₹${total.toLocaleString("en-IN",{maximumFractionDigits:2})}</strong><span>Demo rate: ₹${rates[type]} per kg. This is an illustrative estimate, not a live market quote.</span>`;
+});
+
+document.getElementById("sellerForm").addEventListener("submit",event=>{
+  event.preventDefault();
+  const photo=document.getElementById("sellerPhoto").files[0];
+  if(photo && !photo.type.startsWith("image/")){
+    showMessage("Please choose a valid image file.");
+    return;
+  }
+  const listing={
+    id:Date.now(),
+    name:document.getElementById("sellerName").value.trim(),
+    waste:document.getElementById("sellerWaste").value,
+    quantity:Number(document.getElementById("sellerQuantity").value),
+    village:document.getElementById("sellerVillage").value.trim(),
+    price:document.getElementById("sellerPrice").value,
+    description:document.getElementById("sellerDescription").value.trim(),
+    status:"Pending review"
+  };
+  if(!listing.name || !listing.waste || !listing.village || !listing.description || listing.quantity<=0){
+    showMessage("Please complete all required fields with valid details.");
+    return;
+  }
+  listings.unshift(listing);
+  renderListings();
+  const message=document.getElementById("sellerMessage");
+  message.style.display="block";
+  message.textContent="Listing submitted successfully. It is now waiting for mediator review.";
+  event.target.reset();
+  showMessage("Your waste listing has been submitted.");
+  document.getElementById("mediator").scrollIntoView({behavior:"smooth"});
+});
+
+function renderListings(){
+  const container=document.getElementById("mediatorListings");
+  document.getElementById("listingCount").textContent=`${listings.length} listing${listings.length===1?"":"s"}`;
+  if(!listings.length){
+    container.innerHTML='<div class="empty-state">No seller submissions yet. Add a listing using the form above.</div>';
+    return;
+  }
+  container.innerHTML=listings.map(item=>`
+    <article class="listing-row">
+      <div><h4>${escapeHTML(item.waste)} · ${item.quantity} kg</h4><p>${escapeHTML(item.description)}</p></div>
+      <div><p><strong>Seller</strong></p><p>${escapeHTML(item.name)}</p></div>
+      <div><p><strong>Location</strong></p><p>${escapeHTML(item.village)}</p><p>${item.price?`Expected: ₹${Number(item.price).toLocaleString("en-IN")}`:"Price not specified"}</p></div>
+      <div><span class="status">${escapeHTML(item.status)}</span><div class="listing-actions" style="margin-top:10px">
+        ${item.status==="Pending review"?`<button class="btn btn-primary" onclick="updateListing(${item.id},'Approved')">Approve</button>`:""}
+        ${item.status==="Approved"?`<button class="btn btn-primary" onclick="updateListing(${item.id},'Buyer matching')">Find buyer</button>`:""}
+        ${item.status==="Buyer matching"?`<button class="btn btn-outline" disabled>Matching started</button>`:""}
+        <button class="btn btn-outline" onclick="removeListing(${item.id})">Remove</button>
+      </div></div>
+    </article>`).join("");
+}
+function updateListing(id,status){
+  const item=listings.find(entry=>entry.id===id);
+  if(!item)return;
+  item.status=status;
+  renderListings();
+  showMessage(status==="Approved"?"Listing approved.":"Buyer matching marked as started.");
+}
+function removeListing(id){
+  const index=listings.findIndex(entry=>entry.id===id);
+  if(index<0)return;
+  listings.splice(index,1);
+  renderListings();
+  showMessage("Listing removed from this demo dashboard.");
+}
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+}
+function showMessage(message){
+  document.querySelector(".toast")?.remove();
+  const toast=document.createElement("div");
+  toast.className="toast";
+  toast.textContent=message;
+  document.body.appendChild(toast);
+  setTimeout(()=>toast.remove(),3200);
+}
+function openLogin(){document.getElementById("loginModal").style.display="grid";}
+function closeLogin(){document.getElementById("loginModal").style.display="none";}
+function demoLogin(){
+  const role=document.getElementById("demoRole").value;
+  closeLogin();
+  showMessage(`Demo mode: ${role} selected. Real authentication is not connected.`);
+}
+document.getElementById("loginModal").addEventListener("click",event=>{
+  if(event.target.id==="loginModal")closeLogin();
+});
+</script>
+</body>
+</html>
