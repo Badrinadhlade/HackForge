@@ -1,252 +1,534 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#123d2b">
-<title>PRAKRYA | Turn Rural Waste Into Wealth</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Prakrya — Rural waste valuation, biofertilizer and recycled product barter, SHG value-addition simulator, marketplace, and order tracking." />
+  <title>Prakrya — Rural Waste Value Addition &amp; Barter Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-<nav class="navbar">
-  <a class="brand" href="#home"><span class="brand-mark">♻</span> PRAKRYA</a>
-  <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
-  <ul class="nav-links" id="navLinks">
-    <li><a href="#home">Home</a></li><li><a href="#categories">Waste Categories</a></li>
-    <li><a href="#process">How It Works</a></li><li><a href="#calculator">Value Calculator</a></li>
-    <li><a href="#marketplace">Marketplace</a></li><li><a href="#seller">Sell Waste</a></li>
-    <li><a href="#mediator">Mediator</a></li>
-  </ul>
-  <div class="nav-actions"><button class="btn btn-light" onclick="openLogin()">Login</button></div>
-</nav>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand" data-nav-home aria-label="Prakrya Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3c4.8 0 8.5 3.6 8.5 8.2 0 5.4-4.6 9.8-8.5 9.8S3.5 16.6 3.5 11.2C3.5 6.6 7.2 3 12 3z" />
+            <path d="M12 7v10" />
+            <path d="M12 12l4-3" />
+            <path d="M12 14l-3.5-2.5" />
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-title">Prakrya</span>
+          <span class="brand-sub" data-i18n="brandSub">Rural Waste-to-Value</span>
+        </span>
+      </a>
 
-<main>
-<section class="hero" id="home">
- <div class="container hero-grid">
-  <div>
-   <div class="eyebrow">🌱 A cleaner village. A smarter future.</div>
-   <h1>Turn Rural Waste Into <span>Valuable Resources.</span></h1>
-   <p class="hero-copy">A community-focused platform that helps collect, identify and add value to rural waste—creating useful products, new income opportunities and a healthier environment.</p>
-   <div class="hero-buttons">
-    <a class="btn btn-primary" href="#categories">Explore waste <span>→</span></a>
-    <a class="btn btn-light" href="#calculator">Calculate waste value</a>
-   </div>
+      <nav class="nav-tabs" role="tablist" aria-label="Primary Sections">
+        <button type="button" class="nav-tab active" data-tab="home" role="tab" aria-selected="true" data-i18n="tabHome">Home</button>
+        <button type="button" class="nav-tab" data-tab="sell" role="tab" aria-selected="false" data-i18n="tabSell">Sell &amp; Barter Waste</button>
+        <button type="button" class="nav-tab" data-tab="lab" role="tab" aria-selected="false" data-i18n="tabLab">Value-Addition Lab</button>
+        <button type="button" class="nav-tab" data-tab="market" role="tab" aria-selected="false" data-i18n="tabMarket">SHG Marketplace</button>
+        <button type="button" class="nav-tab" data-tab="orders" role="tab" aria-selected="false">
+          <span data-i18n="tabOrders">Orders</span>
+          <span class="badge-pill" id="ordersTabCount" style="margin-left:4px;">0</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="account" role="tab" aria-selected="false" data-i18n="tabAccount">My Account</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="lang-switch" role="group" aria-label="Language Switcher">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="te">తెలుగు</button>
+          <button type="button" class="lang-btn" data-lang="hi">हिन्दी</button>
+        </div>
+
+        <button type="button" id="cartOpenBtn" class="icon-btn" aria-label="Open Cart">
+          <span data-i18n="cartBtn">Cart</span>
+          <span class="badge-pill" id="cartCount">0</span>
+        </button>
+
+        <button type="button" id="authHeaderBtn" class="btn btn-primary btn-sm">
+          <span id="authHeaderLabel" data-i18n="loginSignup">Log In / Sign Up</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container main-content">
+    <section id="tab-home" class="tab-panel active" role="tabpanel">
+      <div class="hero card">
+        <div class="hero-grid">
+          <div>
+            <div class="eyebrow" data-i18n="heroEyebrow">Household &amp; Farm Waste to Bio-Inputs &amp; Recycled Goods</div>
+            <h1 class="hero-title" data-i18n="heroTitle">Turn rural waste into fair cash, biofertilizers, or recycled products.</h1>
+            <p class="hero-desc" data-i18n="heroDesc">
+              Check transparent per-kg rates across individual household, husk, coconut shell, coconut fiber, and recyclable waste items. Sell only when satisfied with the price, swap directly for biofertilizer or recycled goods, and pay only any extra balance if your chosen product exceeds your waste earned—or receive back any remaining balance if your purchase is less.
+            </p>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary" id="heroStartSellBtn" data-i18n="heroCtaPrimary">Calculate &amp; Sell Waste</button>
+              <button type="button" class="btn btn-outline" id="heroOpenMarketBtn" data-i18n="heroCtaSecondary">Browse SHG Products</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-box">
+              <span class="kpi-label" data-i18n="kpiWaste">Waste Logged</span>
+              <strong class="kpi-value" id="kpiTotalKg">1,480 kg</strong>
+              <span class="kpi-meta" data-i18n="kpiWasteMeta">Across 9 rural waste items</span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-label" data-i18n="kpiPayout">Household Value</span>
+              <strong class="kpi-value" id="kpiTotalValue">₹19,640</strong>
+              <span class="kpi-meta" data-i18n="kpiPayoutMeta">Cash + direct barter value</span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-label" data-i18n="kpiBarter">Barter &amp; Split Deals</span>
+              <strong class="kpi-value" id="kpiBarterCount">34</strong>
+              <span class="kpi-meta" data-i18n="kpiBarterMeta">Biofertilizer &amp; eco-goods</span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-label" data-i18n="kpiCo2">CO₂e Diverted</span>
+              <strong class="kpi-value" id="kpiCo2Saved">2.18 t</strong>
+              <span class="kpi-meta" data-i18n="kpiCo2Meta">From open burning &amp; dumping</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="home-section">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="howItWorksTitle">How Prakrya Works</h2>
+            <p class="muted" data-i18n="howItWorksSub">Simple, transparent steps for rural households, farmers, and local Self-Help Groups.</p>
+          </div>
+        </div>
+
+        <div class="feature-grid">
+          <article class="card feature-card">
+            <div>
+              <div class="step-num">01</div>
+              <h3 data-i18n="step1Title">Transparent Price &amp; Satisfaction</h3>
+              <p class="muted small-note" data-i18n="step1Desc">
+                Enter weights across individual items—such as Husk, Coconut Shells, and Coconut Fiber—from 1 kg upward, get a +15% bonus for sorted dry waste, and confirm only if happy with the rate.
+              </p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" data-go-tab="sell" data-i18n="goSellBtn">Go to Sell &amp; Barter</button>
+          </article>
+
+          <article class="card feature-card">
+            <div>
+              <div class="step-num">02</div>
+              <h3 data-i18n="step2Title">Cash, Barter &amp; Split Settlement</h3>
+              <p class="muted small-note" data-i18n="step2Desc">
+                Take cash or swap directly for vermicompost, bio-slurry, coco-peat, fuel briquettes, or eco-pavers. Pay only Total − Earned when upgrading, or return any remaining balance to the farmer when purchasing less.
+              </p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" data-go-tab="lab" data-i18n="goLabBtn">Open Value-Addition Lab</button>
+          </article>
+
+          <article class="card feature-card">
+            <div>
+              <div class="step-num">03</div>
+              <h3 data-i18n="step3Title">SHG Marketplace &amp; Order Tracking</h3>
+              <p class="muted small-note" data-i18n="step3Desc">
+                Choose quantities in the marketplace or barter swap, apply earned barter credit in your basket, and track every order on the Orders page and inside your account.
+              </p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" data-go-tab="market" data-i18n="goMarketBtn">Visit Marketplace</button>
+          </article>
+        </div>
+      </div>
+
+      <div class="card home-section">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="streamsOverviewTitle">Supported Rural Waste Items</h2>
+            <p class="muted" data-i18n="streamsOverviewSub">Individual base rates per kg before the +15% sorted &amp; dry quality bonus.</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" data-go-tab="sell" data-i18n="startCalculatingBtn">Start Calculating</button>
+        </div>
+        <div id="homeStreamPreview" class="stream-preview-grid"></div>
+      </div>
+    </section>
+
+    <section id="tab-sell" class="tab-panel" role="tabpanel">
+      <div class="two-col">
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <h2 data-i18n="sellTitle">1. Select Waste Items &amp; Quantity</h2>
+              <p class="muted" data-i18n="sellSubtitle">Select separate waste items like Husk, Coconut Shells, and Coconut Fiber starting from 1 kg.</p>
+            </div>
+            <div class="grade-toggle" role="group" aria-label="Waste Sorting Grade">
+              <button type="button" class="grade-btn active" data-grade="standard" data-i18n="gradeStandard">Standard</button>
+              <button type="button" class="grade-btn" data-grade="sorted" data-i18n="gradeSorted">Sorted &amp; Dry (+15%)</button>
+            </div>
+          </div>
+
+          <div id="wasteCategoryList" class="category-list"></div>
+
+          <div class="divider"></div>
+
+          <div class="section-head">
+            <div>
+              <h3 data-i18n="settlementTitle">2. Choose How You Want Return Value</h3>
+              <p class="muted" data-i18n="settlementSubtitle">Take cash, swap for SHG biofertilizer/recycled products, or split between both.</p>
+            </div>
+          </div>
+
+          <div class="mode-pills" role="group" aria-label="Settlement Mode">
+            <button type="button" class="mode-btn" data-mode="cash" data-i18n="modeCash">100% Cash Payout (₹)</button>
+            <button type="button" class="mode-btn active" data-mode="barter" data-i18n="modeBarter">Barter Product Swap</button>
+            <button type="button" class="mode-btn" data-mode="split" data-i18n="modeSplit">Split Cash + Barter</button>
+          </div>
+
+          <div id="barterControls" class="barter-box">
+            <div id="splitRatioRow" class="form-group hidden">
+              <div class="label-row">
+                <label for="splitBarterRange" data-i18n="splitLabel">Share Allocated to Barter Product</label>
+                <strong id="splitBarterPctLabel">60%</strong>
+              </div>
+              <input type="range" id="splitBarterRange" min="10" max="90" step="5" value="60" />
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="barterProductSelect" data-i18n="barterProductLabel">Biofertilizer or Recycled Product</label>
+                <select id="barterProductSelect" class="input"></select>
+              </div>
+              <div class="form-group">
+                <div class="label-row">
+                  <label for="barterQtyInput" data-i18n="desiredQtyLabel">Product Quantity</label>
+                </div>
+                <div class="qty-inline">
+                  <input type="number" id="barterQtyInput" class="input" min="1" max="500" step="1" value="1" />
+                  <span id="barterUnitLabel" class="unit-tag">kg</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="formula-card">
+              <div class="formula-row">
+                <span data-i18n="formulaWasteEarned">Waste Amount Earned (Allocated)</span>
+                <strong id="formulaWasteEarnedVal">₹0.00</strong>
+              </div>
+              <div class="formula-row">
+                <span data-i18n="formulaProductCost">Total Product Cost</span>
+                <strong id="formulaProductCostVal">₹0.00</strong>
+              </div>
+              <div class="formula-row formula-highlight">
+                <span data-i18n="formulaExtraDue">Net Extra Pay Due (Total − Waste Earned)</span>
+                <strong id="formulaExtraDueVal">₹0.00</strong>
+              </div>
+              <div class="formula-row formula-return">
+                <span data-i18n="formulaReturnFarmer">Remaining Amount to Return to Farmer</span>
+                <strong id="formulaReturnFarmerVal">₹0.00</strong>
+              </div>
+              <p id="formulaStatusNote" class="formula-note"></p>
+            </div>
+
+            <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" id="addBarterToCartBtn" class="btn btn-secondary btn-sm">
+                Add Selected Product to Cart
+              </button>
+              <button type="button" class="btn btn-outline btn-sm" data-go-tab="market">
+                Browse All SHG Products
+              </button>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="sellerNameInput" data-i18n="sellerNameLabel">Household / Farmer Name</label>
+              <input type="text" id="sellerNameInput" class="input" placeholder="e.g., Ramesh Naik" />
+            </div>
+            <div class="form-group">
+              <label for="sellerVillageInput" data-i18n="villageLabel">Village &amp; Ward / Cluster</label>
+              <input type="text" id="sellerVillageInput" class="input" placeholder="e.g., Pochampally, Ward 3" />
+            </div>
+          </div>
+        </div>
+
+        <aside class="card summary-panel">
+          <h2 data-i18n="quoteTitle">Transparent Valuation &amp; Price Check</h2>
+          <p class="muted" data-i18n="quoteSubtitle">Review your live breakdown. Proceed only if you are satisfied with the valuation.</p>
+
+          <div id="quoteBreakdown" class="breakdown-list"></div>
+
+          <div class="satisfaction-box">
+            <div class="satisfaction-title" data-i18n="satisfactionPrompt">Are you satisfied with this valuation?</div>
+            <div class="satisfaction-actions">
+              <button type="button" id="satisfiedConfirmBtn" class="btn btn-primary" data-i18n="yesSatisfiedBtn">
+                Yes, Satisfied — Confirm Deal
+              </button>
+              <button type="button" id="notSatisfiedToggleBtn" class="btn btn-outline" data-i18n="noCounterBtn">
+                Not Satisfied — Counter / Hold
+              </button>
+            </div>
+
+            <div id="counterBox" class="counter-box hidden">
+              <label for="counterRateInput" data-i18n="counterLabel">Your Expected Average Rate (₹ / kg)</label>
+              <div class="counter-row">
+                <input type="number" id="counterRateInput" class="input" min="1" max="500" step="0.5" value="14.0" />
+                <button type="button" id="saveCounterBtn" class="btn btn-secondary" data-i18n="saveCounterBtn">Save Counter-Offer</button>
+              </div>
+              <p class="muted small-note" data-i18n="counterHint">Saves your quote as "Counter / On Hold" in your account and village ledger without locking a low price.</p>
+            </div>
+          </div>
+
+          <div id="dealFeedback" class="feedback-banner hidden" role="status"></div>
+        </aside>
+      </div>
+
+      <div class="card ledger-card">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="ledgerTitle">Live Village Valuation &amp; Barter Ledger</h2>
+            <p class="muted" data-i18n="ledgerSubtitle">Recent household confirmations, barter swaps, and counter-offers across connected clusters.</p>
+          </div>
+          <div class="filter-pills">
+            <button type="button" class="filter-chip active" data-ledger-filter="all" data-i18n="filterAll">All</button>
+            <button type="button" class="filter-chip" data-ledger-filter="Confirmed" data-i18n="filterConfirmed">Confirmed</button>
+            <button type="button" class="filter-chip" data-ledger-filter="Counter / Hold" data-i18n="filterCounter">Counter / Hold</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th data-i18n="thSeller">Seller &amp; Village</th>
+                <th data-i18n="thItems">Waste Mix</th>
+                <th data-i18n="thWeight">Weight</th>
+                <th data-i18n="thSettlement">Return Mode</th>
+                <th data-i18n="thValue">Waste Value</th>
+                <th data-i18n="thExtra">Extra Pay Due</th>
+                <th data-i18n="thReturn">Return to Farmer</th>
+                <th data-i18n="thStatus">Status</th>
+              </tr>
+            </thead>
+            <tbody id="ledgerTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-lab" class="tab-panel" role="tabpanel">
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="labTitle">SHG Value-Addition &amp; Conversion Simulator</h2>
+            <p class="muted" data-i18n="labSubtitle">See how raw rural waste is processed into biofertilizers and recycled products with mutual benefit for farmers, SHGs, and Prakrya.</p>
+          </div>
+        </div>
+
+        <div class="lab-grid">
+          <div class="lab-controls">
+            <div class="form-group">
+              <label for="pathwaySelect" data-i18n="pathwayLabel">Select Value-Addition Pathway</label>
+              <select id="pathwaySelect" class="input"></select>
+            </div>
+            <div class="form-group">
+              <div class="label-row">
+                <label for="batchKgRange" data-i18n="batchSizeLabel">Raw Waste Batch Size (kg)</label>
+                <strong id="batchKgDisplay">100 kg</strong>
+              </div>
+              <input type="range" id="batchKgRange" min="10" max="1000" step="10" value="100" />
+            </div>
+            <div class="callout-box">
+              <strong data-i18n="barterAdvantageTitle">Mutual Benefit &amp; Startup Sustainability</strong>
+              <p class="muted small-note" data-i18n="barterAdvantageCopy" style="margin-bottom:0;">
+                Farmers get fair waste value and affordable local biofertilizers, SHGs get steady conversion work, and Prakrya earns a sustainable startup margin (10%) on finished biofertilizer/eco-product sales.
+              </p>
+            </div>
+          </div>
+
+          <div id="pathwayOutput" class="lab-output"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-market" class="tab-panel" role="tabpanel">
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="marketTitle">SHG Value-Added Products Marketplace</h2>
+            <p class="muted" data-i18n="marketSubtitle">Choose your desired quantity and purchase with cash or combine with your waste barter balance.</p>
+          </div>
+          <div class="filter-pills" id="marketFilters">
+            <button type="button" class="filter-chip active" data-category="all" data-i18n="catAll">All Products</button>
+            <button type="button" class="filter-chip" data-category="biofertilizer" data-i18n="catBio">Biofertilizers</button>
+            <button type="button" class="filter-chip" data-category="recycled" data-i18n="catRecycled">Recycled &amp; Fuel</button>
+          </div>
+        </div>
+
+        <div id="productGrid" class="product-grid"></div>
+      </div>
+    </section>
+
+    <section id="tab-orders" class="tab-panel" role="tabpanel">
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="ordersPageTitle">Orders &amp; Local Dealer Tracking</h2>
+            <p class="muted" data-i18n="ordersPageSubtitle">All placed orders appear here automatically with quantities, barter/cash settlement details, estimated delivery dates, and local dealer hub arrival.</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" data-go-tab="market">+ New Marketplace Order</button>
+        </div>
+        <div id="ordersPageContainer"></div>
+      </div>
+    </section>
+
+    <section id="tab-account" class="tab-panel" role="tabpanel">
+      <div id="accountViewContainer"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Prakrya</strong> · <span class="muted small-note" data-i18n="footerCopy">Fair rural waste valuation, biofertilizer &amp; recycled product barter, and SHG value addition.</span>
+      </div>
+      <div class="footer-links">
+        <button type="button" class="link-btn" data-go-tab="home" data-i18n="tabHome">Home</button>
+        <button type="button" class="link-btn" data-go-tab="sell" data-i18n="tabSell">Sell &amp; Barter Waste</button>
+        <button type="button" class="link-btn" data-go-tab="market" data-i18n="tabMarket">SHG Marketplace</button>
+        <button type="button" class="link-btn" data-go-tab="orders" data-i18n="tabOrders">Orders</button>
+        <button type="button" class="link-btn" data-go-tab="account" data-i18n="tabAccount">My Account</button>
+      </div>
+    </div>
+  </footer>
+
+  <div id="cartDrawerBackdrop" class="drawer-backdrop hidden" aria-hidden="true"></div>
+  <aside id="cartDrawer" class="drawer hidden" aria-label="Shopping Cart">
+    <div class="drawer-head">
+      <h3 data-i18n="cartDrawerTitle">Your Order Basket</h3>
+      <button type="button" id="cartCloseBtn" class="icon-close" aria-label="Close Cart">✕</button>
+    </div>
+    <div id="cartItemsList" class="drawer-body"></div>
+
+    <div class="drawer-foot">
+      <div class="summary-line">
+        <span data-i18n="cartTotalLabel">Basket Total</span>
+        <strong id="cartTotalVal">₹0.00</strong>
+      </div>
+      <div class="summary-line muted small-note">
+        <span data-i18n="cartCreditLabel">Available Waste Barter Credit</span>
+        <span id="cartCreditVal">₹0.00</span>
+      </div>
+      <div class="summary-line highlight-line">
+        <span data-i18n="cartNetPayLabel">Net Extra Pay Due (Total − Credit)</span>
+        <strong id="cartNetDueVal">₹0.00</strong>
+      </div>
+      <div class="summary-line return-line">
+        <span data-i18n="cartReturnLabel">Remaining Amount to Return to Farmer</span>
+        <strong id="cartReturnDueVal">₹0.00</strong>
+      </div>
+      <button type="button" id="checkoutCartBtn" class="btn btn-primary full-width" data-i18n="checkoutBtn">Place Order</button>
+      <p id="cartFeedback" class="feedback-banner hidden" role="status"></p>
+    </div>
+  </aside>
+
+  <div id="authModalBackdrop" class="modal-backdrop hidden" aria-hidden="true">
+    <div class="modal card" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+      <div class="modal-head">
+        <h3 id="authModalTitle" data-i18n="authModalTitle">Account Access</h3>
+        <button type="button" id="authCloseBtn" class="icon-close" aria-label="Close Modal">✕</button>
+      </div>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" data-auth-mode="login" data-i18n="loginTab">Log In</button>
+        <button type="button" class="auth-tab" data-auth-mode="signup" data-i18n="signupTab">Create Account</button>
+      </div>
+
+      <form id="loginForm" class="auth-form">
+        <div class="form-group">
+          <label for="loginIdentifier" data-i18n="loginIdLabel">Email or Mobile Number</label>
+          <input type="text" id="loginIdentifier" class="input" required placeholder="ramesh@prakrya.in or 9876543210" />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword" data-i18n="passwordLabel">Password</label>
+          <input type="password" id="loginPassword" class="input" required placeholder="••••••••" />
+        </div>
+        <button type="submit" class="btn btn-primary full-width" data-i18n="loginSubmit">Log In</button>
+
+        <div class="demo-box">
+          <span class="muted small-note" data-i18n="demoAccountsLabel">Quick Demo Profiles:</span>
+          <div class="demo-buttons">
+            <button type="button" class="btn btn-outline btn-xs" data-demo-user="farmer">Farmer (Ramesh)</button>
+            <button type="button" class="btn btn-outline btn-xs" data-demo-user="shg">SHG Lead (Kavitha)</button>
+          </div>
+        </div>
+      </form>
+
+      <form id="signupForm" class="auth-form hidden">
+        <div class="form-group">
+          <label for="signupName" data-i18n="signupNameLabel">Full Name</label>
+          <input type="text" id="signupName" class="input" required placeholder="e.g., Sunita Devi" />
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="signupRole" data-i18n="signupRoleLabel">Role</label>
+            <select id="signupRole" class="input">
+              <option value="Farmer / Household">Farmer / Household</option>
+              <option value="SHG Member">SHG Member</option>
+              <option value="Local Buyer">Local Buyer</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="signupVillage" data-i18n="villageLabel">Village / Cluster</label>
+            <input type="text" id="signupVillage" class="input" required placeholder="e.g., Bhongir Cluster" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="signupEmail" data-i18n="signupEmailLabel">Email or Mobile</label>
+          <input type="text" id="signupEmail" class="input" required placeholder="sunita@example.com" />
+        </div>
+        <div class="form-group">
+          <label for="signupPassword" data-i18n="passwordLabel">Password</label>
+          <input type="password" id="signupPassword" class="input" required minlength="4" placeholder="Create password" />
+        </div>
+        <button type="submit" class="btn btn-primary full-width" data-i18n="signupSubmit">Create Account</button>
+      </form>
+
+      <p id="authErrorMsg" class="error-text hidden"></p>
+    </div>
   </div>
-  <div class="hero-visual">
-   <div class="visual-card"><div class="visual-image" role="img" aria-label="Green rural agricultural landscape"></div>
-    <div class="visual-caption"><div><strong>Waste today. Resources tomorrow.</strong><small>Building a circular rural economy</small></div><span class="visual-badge">♻ Waste to Wealth</span></div>
-   </div>
+
+  <div id="payModalBackdrop" class="modal-backdrop hidden" aria-hidden="true">
+    <div class="modal card" role="dialog" aria-modal="true" aria-labelledby="payModalTitle">
+      <div class="modal-head">
+        <h3 id="payModalTitle" data-i18n="payModalTitle">Settlement &amp; Payment</h3>
+        <button type="button" id="payCloseBtn" class="icon-close" aria-label="Close Payment">✕</button>
+      </div>
+
+      <form id="paymentForm" class="auth-form">
+        <div class="form-group">
+          <label data-i18n="paySummaryLabel">Settlement Summary</label>
+          <div id="paySummaryBox" class="formula-card" style="margin-top:0;"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="payMethodSelect" data-i18n="payMethodLabel">Payment / Return Method</label>
+          <select id="payMethodSelect" class="input">
+            <option value="UPI / QR">UPI / Village Wallet</option>
+            <option value="Cash">Cash at Collection Point</option>
+            <option value="Bank / SHG Ledger">Bank / SHG Credit Ledger</option>
+          </select>
+        </div>
+
+        <button type="submit" id="payConfirmBtn" class="btn btn-primary full-width">Complete Settlement</button>
+      </form>
+    </div>
   </div>
- </div>
-</section>
 
-<div class="stats"><div class="container stats-grid">
- <div class="stat"><strong>4+</strong><span>Waste categories supported</span></div>
- <div class="stat"><strong>5 steps</strong><span>From collection to value addition</span></div>
- <div class="stat"><strong>One goal</strong><span>Cleaner and stronger rural communities</span></div>
-</div></div>
-
-<section id="categories"><div class="container">
- <div class="section-head"><div class="kicker">Know your materials</div><h2>Explore Waste Categories</h2><p>Different materials need different recovery methods. Identify the waste and discover how it can become a useful resource.</p></div>
- <div class="category-grid">
-  <article class="category-card"><div class="icon-box">🥬</div><h3>Organic Waste</h3><p>Food scraps, vegetable peels and animal dung can be processed into compost and biogas.</p><span class="tag">Compost · Biogas</span></article>
-  <article class="category-card"><div class="icon-box">♻️</div><h3>Plastic Waste</h3><p>Clean, sorted recyclable plastics can be sent for reprocessing into reusable products.</p><span class="tag">Sorting · Recycling</span></article>
-  <article class="category-card"><div class="icon-box">🌾</div><h3>Agricultural Waste</h3><p>Crop residues, husks and coconut shells can be used for compost, mulch and bio-briquettes.</p><span class="tag">Briquettes · Mulch</span></article>
-  <article class="category-card"><div class="icon-box">🧵</div><h3>Textile Waste</h3><p>Usable fabric scraps and old clothes can be reused, repaired or converted into products.</p><span class="tag">Reuse · Upcycling</span></article>
- </div>
-</div></section>
-
-<section class="process-section" id="process"><div class="container">
- <div class="section-head"><div class="kicker">Our approach</div><h2>How PRAKRYA Works</h2><p>A simple, practical process that connects rural waste sources with recovery opportunities.</p></div>
- <div class="steps">
-  <article class="step"><div class="step-num">01</div><h3>Collect Waste</h3><p>Gather waste from households, farms and local collection points.</p></article>
-  <article class="step"><div class="step-num">02</div><h3>Identify & Segregate</h3><p>Separate materials by type and condition for safer handling.</p></article>
-  <article class="step"><div class="step-num">03</div><h3>Add Value</h3><p>Choose suitable composting, recycling or conversion methods.</p></article>
-  <article class="step"><div class="step-num">04</div><h3>Reuse & Exchange</h3><p>Make recovered materials available to users, farmers and buyers.</p></article>
- </div>
-</div></section>
-
-<section><div class="container split">
- <div class="split-panel"><img src="https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&w=1000&q=85" alt="Hands holding rich compost and young plant" loading="lazy"></div>
- <div class="split-copy"><div class="kicker">From waste to worth</div><h2>Make every material count.</h2><p>Waste is not always the end of a product's life. With correct segregation and suitable processing, many discarded materials can return to the local economy as useful resources.</p>
-  <ul class="check-list"><li><span class="check">✓</span> Reduce open dumping and burning</li><li><span class="check">✓</span> Support farmers with organic soil inputs</li><li><span class="check">✓</span> Encourage local reuse and recycling</li><li><span class="check">✓</span> Create rural livelihood opportunities</li></ul>
- </div>
-</div></section>
-
-<section class="calculator-section" id="calculator"><div class="container">
- <div class="section-head"><div class="kicker">Estimate your material</div><h2>Waste Value Calculator</h2><p>Enter a waste category and quantity to see an illustrative value estimate.</p></div>
- <div class="calculator-layout">
-  <div class="calc-intro"><div><h3>Know the potential value of your waste.</h3><p>Use this simple estimator to understand how quantity and material type affect an indicative value.</p></div><div class="calc-icon">♻️</div></div>
-  <form class="calc-form" id="calculatorForm">
-   <div class="form-grid">
-    <div class="field"><label for="wasteType">Waste type</label><select id="wasteType" required><option value="">Select waste</option><option value="plastic">Plastic</option><option value="paper">Paper</option><option value="metal">Metal</option><option value="organic">Organic</option></select></div>
-    <div class="field"><label for="quantity">Quantity (kg)</label><input type="number" id="quantity" min="0.1" step="0.1" placeholder="e.g. 25" required></div>
-   </div>
-   <button class="btn btn-primary" type="submit">Calculate estimated value →</button>
-   <div class="result" id="result" aria-live="polite"></div>
-   <p class="form-note">Illustrative demo rates only. Actual prices depend on quality, location, demand and local buyers.</p>
-  </form>
- </div>
-</div></section>
-
-<section class="market-section" id="marketplace"><div class="container">
- <div class="market-top"><div class="section-head"><div class="kicker">Connect & exchange</div><h2>Waste Marketplace</h2><p>Explore sample materials and approved seller listings.</p></div><a class="btn btn-primary" href="#seller">＋ Add a listing</a></div>
- <div class="market-grid" id="marketGrid">
-  <article class="market-card"><div class="market-emoji">🌾</div><div class="market-body"><h3>Agricultural residues</h3><div class="market-meta"><span>Crop residue</span><span class="status">Example listing</span></div><p class="price">Contact for price</p></div></article>
-  <article class="market-card"><div class="market-emoji">🥬</div><div class="market-body"><h3>Organic waste</h3><div class="market-meta"><span>Compost feedstock</span><span class="status">Example listing</span></div><p class="price">Contact for price</p></div></article>
-  <article class="market-card"><div class="market-emoji">♻️</div><div class="market-body"><h3>Sorted plastic</h3><div class="market-meta"><span>Recyclable material</span><span class="status">Example listing</span></div><p class="price">Contact for price</p></div></article>
- </div>
-</div></section>
-
-<section class="seller-section" id="seller"><div class="container">
- <div class="section-head"><div class="kicker">List your material</div><h2>Sell Your Waste</h2><p>Submit material details for review. In this demo, submitted listings appear in the mediator dashboard.</p></div>
- <div class="seller-wrap"><form id="sellerForm">
-  <div class="form-grid">
-   <div class="field"><label for="sellerName">Seller name</label><input id="sellerName" type="text" placeholder="Enter your name" required maxlength="60"></div>
-   <div class="field"><label for="sellerWaste">Waste type</label><select id="sellerWaste" required><option value="">Select waste type</option><option>Plastic</option><option>Paper</option><option>Organic Waste</option><option>Agricultural Waste</option><option>Metal</option><option>Textile</option><option>Other</option></select></div>
-   <div class="field"><label for="sellerQuantity">Quantity (kg)</label><input id="sellerQuantity" type="number" min="0.1" step="0.1" placeholder="e.g. 50" required></div>
-   <div class="field"><label for="sellerVillage">Village / location</label><input id="sellerVillage" type="text" placeholder="Enter village name" required maxlength="80"></div>
-   <div class="field"><label for="sellerPrice">Expected price (₹)</label><input id="sellerPrice" type="number" min="0" step="1" placeholder="Optional expected price"></div>
-   <div class="field"><label for="sellerPhoto">Waste photo (optional)</label><input id="sellerPhoto" type="file" accept="image/*"></div>
-   <div class="field full"><label for="sellerDescription">Material description</label><textarea id="sellerDescription" placeholder="Describe the material, condition and collection details..." required maxlength="500"></textarea></div>
-  </div>
-  <button class="btn btn-primary" type="submit">Submit for mediator review →</button>
-  <p class="form-note">Demo only: this form stores listings in your browser. It does not send data to a real server.</p>
-  <div class="result" id="sellerMessage" aria-live="polite"></div>
- </form></div>
-</div></section>
-
-<section class="mediator-section" id="mediator"><div class="container">
- <div class="section-head"><div class="kicker">Review & coordinate</div><h2>Mediator Dashboard</h2><p>Review submitted listings, approve suitable materials and mark buyer matching progress.</p></div>
- <div class="dashboard-head"><h3>Submitted waste listings</h3><span class="count-pill" id="listingCount">0 listings</span></div>
- <div class="listing-list" id="mediatorListings"><div class="empty-state">No seller submissions yet. Add a listing using the form above.</div></div>
-</div></section>
-</main>
-
-<footer><div class="container">
- <div class="footer-main"><div class="footer-brand"><a class="brand" href="#home"><span class="brand-mark">♻</span> PRAKRYA</a><p>Turning rural waste into valuable resources through community participation, responsible segregation and practical value-addition ideas.</p></div>
- <div class="footer-links"><a href="#categories">Waste categories</a><a href="#process">How it works</a><a href="#calculator">Calculator</a><a href="#marketplace">Marketplace</a><a href="#seller">Sell waste</a></div></div>
- <div class="copyright">© 2026 PRAKRYA · College project demonstration · Building a circular rural economy</div>
-</div></footer>
-
-<div class="modal-backdrop" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
- <div class="modal"><button class="close" onclick="closeLogin()" aria-label="Close">✕</button><h3 id="loginTitle">Welcome to PRAKRYA</h3><p>This is a front-end project demo. Login and account verification can be connected to a backend later.</p><div class="field"><label for="demoRole">Choose demo role</label><select id="demoRole"><option>Seller</option><option>Buyer</option><option>Mediator</option></select></div><button class="btn btn-primary" style="width:100%" onclick="demoLogin()">Continue as demo user</button></div>
-</div>
-
-<script>
-const rates = {plastic:10,paper:5,metal:20,organic:3};
-const wasteNames = {plastic:"Plastic waste",paper:"Paper waste",metal:"Metal waste",organic:"Organic waste"};
-const listings = [];
-
-document.getElementById("menuToggle").addEventListener("click",()=>{
-  document.getElementById("navLinks").classList.toggle("open");
-});
-document.querySelectorAll(".nav-links a").forEach(link=>link.addEventListener("click",()=>{
-  document.getElementById("navLinks").classList.remove("open");
-}));
-
-document.getElementById("calculatorForm").addEventListener("submit",event=>{
-  event.preventDefault();
-  const type=document.getElementById("wasteType").value;
-  const quantity=Number(document.getElementById("quantity").value);
-  const result=document.getElementById("result");
-  if(!type || !Number.isFinite(quantity) || quantity<=0){
-    result.style.display="block";
-    result.textContent="Please select a waste type and enter a quantity greater than zero.";
-    return;
-  }
-  const total=quantity*rates[type];
-  result.style.display="block";
-  result.innerHTML=`Estimated value for ${wasteNames[type]} (${quantity.toLocaleString()} kg)<strong>₹${total.toLocaleString("en-IN",{maximumFractionDigits:2})}</strong><span>Demo rate: ₹${rates[type]} per kg. This is an illustrative estimate, not a live market quote.</span>`;
-});
-
-document.getElementById("sellerForm").addEventListener("submit",event=>{
-  event.preventDefault();
-  const photo=document.getElementById("sellerPhoto").files[0];
-  if(photo && !photo.type.startsWith("image/")){
-    showMessage("Please choose a valid image file.");
-    return;
-  }
-  const listing={
-    id:Date.now(),
-    name:document.getElementById("sellerName").value.trim(),
-    waste:document.getElementById("sellerWaste").value,
-    quantity:Number(document.getElementById("sellerQuantity").value),
-    village:document.getElementById("sellerVillage").value.trim(),
-    price:document.getElementById("sellerPrice").value,
-    description:document.getElementById("sellerDescription").value.trim(),
-    status:"Pending review"
-  };
-  if(!listing.name || !listing.waste || !listing.village || !listing.description || listing.quantity<=0){
-    showMessage("Please complete all required fields with valid details.");
-    return;
-  }
-  listings.unshift(listing);
-  renderListings();
-  const message=document.getElementById("sellerMessage");
-  message.style.display="block";
-  message.textContent="Listing submitted successfully. It is now waiting for mediator review.";
-  event.target.reset();
-  showMessage("Your waste listing has been submitted.");
-  document.getElementById("mediator").scrollIntoView({behavior:"smooth"});
-});
-
-function renderListings(){
-  const container=document.getElementById("mediatorListings");
-  document.getElementById("listingCount").textContent=`${listings.length} listing${listings.length===1?"":"s"}`;
-  if(!listings.length){
-    container.innerHTML='<div class="empty-state">No seller submissions yet. Add a listing using the form above.</div>';
-    return;
-  }
-  container.innerHTML=listings.map(item=>`
-    <article class="listing-row">
-      <div><h4>${escapeHTML(item.waste)} · ${item.quantity} kg</h4><p>${escapeHTML(item.description)}</p></div>
-      <div><p><strong>Seller</strong></p><p>${escapeHTML(item.name)}</p></div>
-      <div><p><strong>Location</strong></p><p>${escapeHTML(item.village)}</p><p>${item.price?`Expected: ₹${Number(item.price).toLocaleString("en-IN")}`:"Price not specified"}</p></div>
-      <div><span class="status">${escapeHTML(item.status)}</span><div class="listing-actions" style="margin-top:10px">
-        ${item.status==="Pending review"?`<button class="btn btn-primary" onclick="updateListing(${item.id},'Approved')">Approve</button>`:""}
-        ${item.status==="Approved"?`<button class="btn btn-primary" onclick="updateListing(${item.id},'Buyer matching')">Find buyer</button>`:""}
-        ${item.status==="Buyer matching"?`<button class="btn btn-outline" disabled>Matching started</button>`:""}
-        <button class="btn btn-outline" onclick="removeListing(${item.id})">Remove</button>
-      </div></div>
-    </article>`).join("");
-}
-function updateListing(id,status){
-  const item=listings.find(entry=>entry.id===id);
-  if(!item)return;
-  item.status=status;
-  renderListings();
-  showMessage(status==="Approved"?"Listing approved.":"Buyer matching marked as started.");
-}
-function removeListing(id){
-  const index=listings.findIndex(entry=>entry.id===id);
-  if(index<0)return;
-  listings.splice(index,1);
-  renderListings();
-  showMessage("Listing removed from this demo dashboard.");
-}
-function escapeHTML(value){
-  return String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
-}
-function showMessage(message){
-  document.querySelector(".toast")?.remove();
-  const toast=document.createElement("div");
-  toast.className="toast";
-  toast.textContent=message;
-  document.body.appendChild(toast);
-  setTimeout(()=>toast.remove(),3200);
-}
-function openLogin(){document.getElementById("loginModal").style.display="grid";}
-function closeLogin(){document.getElementById("loginModal").style.display="none";}
-function demoLogin(){
-  const role=document.getElementById("demoRole").value;
-  closeLogin();
-  showMessage(`Demo mode: ${role} selected. Real authentication is not connected.`);
-}
-document.getElementById("loginModal").addEventListener("click",event=>{
-  if(event.target.id==="loginModal")closeLogin();
-});
-</script>
+  <script src="app.js" defer></script>
 </body>
 </html>
